@@ -1,0 +1,133 @@
+.page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar {
+    background:
+        radial-gradient(circle at top right, rgba(94, 168, 151, 0.28), transparent 38%),
+        linear-gradient(160deg, #11222f 0%, #193548 58%, #295a68 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.main-shell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(251, 248, 243, 0.84);
+    backdrop-filter: blur(18px);
+}
+
+.top-bar__copy {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.top-bar__eyebrow {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.top-bar__title {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+}
+
+.top-bar__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid rgba(21, 84, 94, 0.18);
+    background: var(--surface-color);
+    color: var(--accent-color);
+    font-weight: 700;
+    box-shadow: 0 14px 30px rgba(17, 34, 47, 0.08);
+}
+
+.top-bar__action:hover {
+    color: var(--accent-strong);
+    border-color: rgba(21, 84, 94, 0.32);
+}
+
+main {
+    flex: 1;
+}
+
+.content-frame {
+    padding: 1.5rem;
+}
+
+#blazor-error-ui {
+    background: #a62323;
+    color: #fff7f1;
+    bottom: 0;
+    box-shadow: 0 -10px 30px rgba(50, 10, 10, 0.25);
+    display: none;
+    left: 0;
+    padding: 0.8rem 3rem 0.8rem 1.2rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .reload {
+    color: #fff7f1;
+    margin-left: 1rem;
+    text-decoration: underline;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.9rem;
+    top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+    .page-shell {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 320px;
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-bar {
+        padding: 1.5rem 2rem;
+    }
+
+    .content-frame {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .top-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .top-bar__action {
+        width: 100%;
+    }
+}

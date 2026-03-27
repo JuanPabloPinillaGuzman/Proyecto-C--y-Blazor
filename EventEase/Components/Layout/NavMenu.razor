@@ -1,0 +1,41 @@
+<div class="top-row">
+    <div class="brand-block">
+        <a class="navbar-brand" href="/">EventEase</a>
+        <p class="brand-caption">Gestion clara para experiencias memorables.</p>
+    </div>
+</div>
+
+<input type="checkbox" title="Abrir navegacion" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler')?.click()">
+    <nav class="nav-stack">
+        <div class="nav-context">
+            <p class="nav-context__label">FASE 1</p>
+            <p class="nav-context__text">Listado, detalle y base de registro sobre datos simulados.</p>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/events" Match="NavLinkMatch.Prefix">
+                <span class="nav-icon" aria-hidden="true">E</span>
+                <span class="nav-copy">
+                    <strong>Eventos</strong>
+                    <small>Explora el calendario activo</small>
+                </span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/register">
+                <span class="nav-icon" aria-hidden="true">R</span>
+                <span class="nav-copy">
+                    <strong>Registro</strong>
+                    <small>Prepara la captura de asistentes</small>
+                </span>
+            </NavLink>
+        </div>
+
+        <div class="nav-footer px-3">
+            <p>Base funcional lista para crecer con validaciones, estado y seguimiento de asistencia.</p>
+        </div>
+    </nav>
+</div>

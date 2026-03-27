@@ -1,0 +1,64 @@
+@page "/"
+@page "/events"
+@rendermode InteractiveServer
+
+@inject IEventCatalogService EventCatalogService
+
+<PageTitle>Eventos | EventEase</PageTitle>
+
+<section class="events-page">
+    <header class="page-header">
+        <p class="page-header__eyebrow">Panel inicial</p>
+        <h1>Calendario activo de EventEase</h1>
+        <p>Consulta los eventos corporativos y sociales disponibles, revisa la fecha de cada encuentro y entra al detalle de cada experiencia desde una sola vista.</p>
+    </header>
+
+    <section class="events-summary surface-card">
+        <div>
+            <span class="section-kicker">Visibilidad inmediata</span>
+            <h2>@events.Count eventos disponibles</h2>
+            <p>La base inicial usa datos simulados centralizados en un servicio para evitar logica duplicada entre paginas.</p>
+        </div>
+
+        <div class="events-summary__highlight">
+            <p class="events-summary__label">Siguiente fecha</p>
+            <strong>@GetNextEventDate()</strong>
+        </div>
+    </section>
+
+    @if (events.Count == 0)
+    {
+        <section class="empty-state surface-card">
+            <h2>No hay eventos disponibles</h2>
+            <p>Cuando se carguen eventos en el servicio, apareceran automaticamente en este listado.</p>
+        </section>
+    }
+    else
+    {
+        <section class="event-grid" aria-label="Listado de eventos">
+            @foreach (var eventItem in events)
+            {
+                <EventCard @key="eventItem.Id" Event="eventItem" />
+            }
+        </section>
+    }
+</section>
+
+@code {
+    private static readonly IReadOnlyList<EventItem> EmptyEvents = [];
+    private static readonly System.Globalization.CultureInfo SpanishCulture = System.Globalization.CultureInfo.GetCultureInfo("es-CO");
+    private IReadOnlyList<EventItem> events = EmptyEvents;
+
+    protected override async Task OnInitializedAsync()
+    {
+        events = await EventCatalogService.GetAllAsync();
+    }
+
+    private string GetNextEventDate()
+    {
+        var nextEvent = events.OrderBy(eventItem => eventItem.Date).FirstOrDefault();
+        return nextEvent is null
+            ? "Pendiente de definicion"
+            : nextEvent.Date.ToString("dd 'de' MMMM yyyy", SpanishCulture);
+    }
+}

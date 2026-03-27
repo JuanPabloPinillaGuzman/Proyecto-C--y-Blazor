@@ -1,0 +1,67 @@
+@page "/events/{Id:int}"
+@rendermode InteractiveServer
+
+@using System.Globalization
+@inject IEventCatalogService EventCatalogService
+
+<PageTitle>@GetPageTitle()</PageTitle>
+
+@if (selectedEvent is null)
+{
+    <section class="empty-state surface-card">
+        <span class="section-kicker">Detalle no disponible</span>
+        <h1>Evento no encontrado</h1>
+        <p>No existe un evento asociado al identificador solicitado. Puedes volver al listado para elegir otra opcion.</p>
+        <a class="secondary-link" href="/events">Volver al listado</a>
+    </section>
+}
+else
+{
+    <section class="event-detail">
+        <header class="page-header">
+            <p class="page-header__eyebrow">Detalle del evento</p>
+            <h1>@selectedEvent.Name</h1>
+            <p>Consulta la fecha confirmada, la ubicacion prevista y el siguiente paso para preparar el registro de asistentes.</p>
+        </header>
+
+        <section class="event-detail__grid">
+            <article class="event-detail__main surface-card">
+                <div class="event-detail__row">
+                    <span class="section-kicker">Fecha</span>
+                    <strong>@selectedEvent.Date.ToString("dddd, dd 'de' MMMM yyyy", SpanishCulture)</strong>
+                </div>
+
+                <div class="event-detail__row">
+                    <span class="section-kicker">Ubicacion</span>
+                    <strong>@selectedEvent.Location</strong>
+                </div>
+            </article>
+
+            <aside class="event-detail__aside surface-card">
+                <h2>Proximo paso</h2>
+                <p>La pagina de registro ya esta preparada como siguiente punto del flujo y se ampliara en la FASE 3 con formulario y validaciones completas.</p>
+                <a class="cta-link" href="/register">Ir a registro</a>
+            </aside>
+        </section>
+    </section>
+}
+
+@code {
+    private static readonly CultureInfo SpanishCulture = CultureInfo.GetCultureInfo("es-CO");
+    private EventItem? selectedEvent;
+
+    [Parameter]
+    public int Id { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        selectedEvent = await EventCatalogService.GetByIdAsync(Id);
+    }
+
+    private string GetPageTitle()
+    {
+        return selectedEvent is null
+            ? "Evento no encontrado | EventEase"
+            : $"{selectedEvent.Name} | EventEase";
+    }
+}

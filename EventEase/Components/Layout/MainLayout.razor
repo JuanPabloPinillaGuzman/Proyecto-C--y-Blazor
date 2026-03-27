@@ -1,0 +1,30 @@
+@inherits LayoutComponentBase
+
+<div class="page-shell">
+    <aside class="sidebar">
+        <NavMenu />
+    </aside>
+
+    <div class="main-shell">
+        <header class="top-bar">
+            <div class="top-bar__copy">
+                <p class="top-bar__eyebrow">Event Operations</p>
+                <p class="top-bar__title">Base operativa para eventos corporativos y sociales.</p>
+            </div>
+
+            <a class="top-bar__action" href="/register">Preparar registro</a>
+        </header>
+
+        <main>
+            <article class="content-frame">
+                @Body
+            </article>
+        </main>
+    </div>
+</div>
+
+<div id="blazor-error-ui">
+    Se produjo un error inesperado.
+    <a href="" class="reload">Recargar</a>
+    <a class="dismiss">x</a>
+</div>

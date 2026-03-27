@@ -1,0 +1,42 @@
+@using System.Globalization
+
+@if (Event is null)
+{
+    <article class="event-card event-card--placeholder">
+        <p class="event-card__label">Evento no disponible</p>
+        <h2>No fue posible cargar la informacion del evento.</h2>
+    </article>
+}
+else
+{
+    <article class="event-card">
+        <div class="event-card__meta">
+            <span class="section-kicker">Evento</span>
+            <p class="event-card__date">@FormatDate(Event.Date)</p>
+        </div>
+
+        <div class="event-card__body">
+            <h2>@Event.Name</h2>
+            <p class="event-card__location">@Event.Location</p>
+        </div>
+
+        <a class="event-card__link" href="@GetDetailsUrl(Event.Id)">Ver detalle</a>
+    </article>
+}
+
+@code {
+    private static readonly CultureInfo SpanishCulture = CultureInfo.GetCultureInfo("es-CO");
+
+    [Parameter]
+    public EventItem? Event { get; set; }
+
+    private static string FormatDate(DateOnly date)
+    {
+        return date.ToString("dddd, dd 'de' MMMM yyyy", SpanishCulture);
+    }
+
+    private static string GetDetailsUrl(int id)
+    {
+        return $"/events/{id}";
+    }
+}
